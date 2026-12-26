@@ -1,5 +1,5 @@
 const E = require('../desk-engine.js'), { DESK } = require('../desk-data.js'), D = E.ready(DESK), N = D.tbill.length, out = { risk: {}, acc: {} };
 for (const [k, w] of Object.entries({ mix: { AAPL: .3, KO: .2, '7203.T': .15, BND: .2 }, tech: { NVDA: .5, AMD: .5 }, late: { GEV: .5, KO: .5 }, japan: { '7974.T': .5, '8306.T': .5 } })) { const r = E.risk(D, w); delete r.r; out.risk[k] = { w, r, look: E.look(D, w) }; }
 const at = (s, k, h) => E.at(D, s, k, h), tx = h => { const m = h === '¥' ? 150 : 1; return [{ t: 'cash', v: 50000 * m, k: 30 }, { t: 'buy', s: 'KO', q: 100, k: 30, f: 5 * m }, { t: 'buy', s: '7203.T', q: 300, k: 33, f: 0 }, { t: 'buy', s: 'BND', q: 50, k: 35, f: 3 * m }, { t: 'sell', s: 'KO', q: 40, k: 44, f: 4 * m }, { t: 'cash', v: 8000 * m, k: 45 }, { t: 'cash', v: -20000 * m, k: 50 }].map(({ k, ...t }) => ({ ...t, k, d: E.end(D, k), ...(t.s ? { p: at(t.s, k, h) } : {}) })); };
-for (const h of ['$', '¥']) { const t = tx(h), b = E.book(E.flow(D, t, h)); out.acc[h] = { tx: t, ...E.history(D, t, h), book: b }; }
+for (const h of ['$', '¥']) { const t = tx(h), b = E.book(E.flow(D, t, h)); out.acc[h] = { tx: t, ...E.history(D, t, h), book: b, tax: E.taxes(D, t, h) }; }
 out.val = { v: E.worth(9, .08, .025, .095, 10).value, g: E.implied(345.67, 9, .025, .095, 10) }; console.log(JSON.stringify(out));

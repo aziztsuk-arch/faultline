@@ -36,6 +36,18 @@ function audit(D, tx, h, slack = .005) {
   for (const t of flow(D, tx, h)) { if (t.t === 'cash' || t.t === 'div') cash += t.v; else if (t.t === 'buy') { cash -= t.q * t.p + (t.f || 0); q[t.s] = (q[t.s] || 0) + t.q; } else { cash += t.q * t.p - (t.f || 0); q[t.s] = (q[t.s] || 0) - t.q; if (q[t.s] < -1e-6) return { why: 'shares', t }; } if (cash < -slack) return { why: 'cash', t }; }
   return null;
 }
+/* Japanese tax for a resident, in yen: 20.315% on each year's net gain and on dividends, after 10% US tax on US dividends. NISA removes the Japanese part only. */
+const JT = .20315, UT = .1;
+function taxes(D, tx, h) {
+  const N = D.tbill.length, y0 = +D.first.slice(0, 4), yen = d => h === '¥' ? 1 : D.fxm[Math.min(N - 1, (+d.slice(0, 4) - y0) * 12 + +d.slice(5, 7) - 1)], Y = {}, pos = {}, yr = d => Y[d.slice(0, 4)] ??= { gain: 0, us: 0, jp: 0, bought: 0 };
+  for (const t of flow(D, tx, h)) {
+    if (t.t === 'cash') continue; const r = yen(t.d), y = yr(t.d), p = pos[t.s] ??= { q: 0, c: 0 };
+    if (t.t === 'div') y[D.a[t.s].c ? 'jp' : 'us'] += t.v * r; else if (t.t === 'buy') { const c = (t.q * t.p + (t.f || 0)) * r; p.q += t.q; p.c += c; y.bought += c; } else { const c = p.q > 0 ? p.c * Math.min(1, t.q / p.q) : 0; y.gain += (t.q * t.p - (t.f || 0)) * r - c; p.c -= c; p.q -= t.q; if (p.q < 1e-9) p.q = p.c = 0; }
+  }
+  const last = yr(D.date), open = Object.keys(pos).reduce((a, s) => a + (pos[s].q ? pos[s].q * at(D, s, N - 1, '¥') - pos[s].c : 0), 0), held = Object.values(pos).reduce((a, p) => a + p.c, 0), g = v => Math.max(0, v) * JT; let normal = 0, nisa = 0;
+  for (const k in Y) { const y = Y[k]; y.normal = g(y.gain) + y.jp * JT + y.us * (UT + (1 - UT) * JT); y.nisa = y.us * UT; normal += y.normal; nisa += y.nisa; }
+  return { years: Y, open, held, normal, nisa, sell: g(last.gain + open) - g(last.gain) };                       // sell: extra tax in a normal account if everything went today
+}
 /* The lowest the cash ever got. Below zero only if the data was revised after the trades were made. */
 const lowest = (D, tx, h) => { let c = 0, m = 0; for (const t of flow(D, tx, h)) { c += t.t === 'cash' || t.t === 'div' ? t.v : t.t === 'buy' ? -t.q * t.p - (t.f || 0) : t.q * t.p - (t.f || 0); m = Math.min(m, c); } return m; };
 /* Account value at each month end, next to the same deposits in the S&P 500 fund. A withdrawal takes the same share out of both. */
@@ -87,5 +99,5 @@ function implied(price, cf, gt, r, years) {
   if (!(cf > 0) || !(r > gt)) return null; let lo = -.9, hi = 2; if (worth(cf, hi, gt, r, years).value < price || worth(cf, lo, gt, r, years).value > price) return null;
   for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (worth(cf, m, gt, r, years).value < price) lo = m; else hi = m; } return (lo + hi) / 2;
 }
-const api = { ready, start, end, conv, at, order, flow, book, audit, lowest, history, rets, risk, correl, ratios, look, worth, implied }; if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Desk = api;
+const api = { ready, start, end, conv, at, order, flow, book, audit, lowest, taxes, history, rets, risk, correl, ratios, look, worth, implied }; if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Desk = api;
 })(typeof self !== 'undefined' ? self : this);

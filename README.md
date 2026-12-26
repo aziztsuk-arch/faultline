@@ -35,7 +35,7 @@ So the fair claim is: min CVaR was never clearly better here. It is not that min
 
 ## What you can do
 
-- **Portfolio desk:** create portfolios in yen or dollars, buy and sell 200 big US companies, 20 Japanese ones and 5 funds with practice money, record past trades with your reason, and come back later. Trading costs and real dividends are included, and each holding can be opened in the chart with its trades marked. It works out Sharpe, Sortino, beta, alpha, drawdown, CVaR, risk contributions, P/E, EV/Sales, EV/EBITDA, free cash flow yield and more. Each one says what it means and how it's calculated.
+- **Portfolio desk:** create portfolios in yen or dollars, buy and sell 200 big US companies, 20 Japanese ones and 5 funds with practice money, record past trades at the exact date and price you paid, with your reason, and come back later. Trading costs, real dividends and an estimate of Japanese tax are included, and each holding can be opened in the chart with its trades marked. It works out Sharpe, Sortino, beta, alpha, drawdown, CVaR, risk contributions, P/E, EV/Sales, EV/EBITDA, free cash flow yield and more. Each one says what it means and how it's calculated.
 - **Crash test and Price a company:** a crash test for your portfolio, and a two-stage DCF for the companies in the S&P 500 plus the 20 Japanese ones. Set growth g and the return r (CAPM), read the growth rate today's price needs, and see a sensitivity table.
 - **Savings plan:** mix US stocks, US bonds, gold and cash, add monthly savings and a goal, and see how that plan would have done from every start month since 1973, in yen or dollars, with NISA or with tax.
 - **Living market:** twenty US stocks are creatures that eat your money. Replay any day from 1990 to 2022, watch today's market, or survive a hidden year.
@@ -86,7 +86,8 @@ Open `index.html`. There is no build step. To host it, go to repository Settings
 - **Survivorship bias.** The 20 stocks were all still large in 2022, so every return is too high. Compare strategies with each other only.
 - The living market and the maths page use US stocks only. The savings plan adds bonds, gold and cash.
 - The desk uses up to five years of month-end prices. Dividends are the real ones, before tax, paid in the month they went ex-dividend. Cash earns no interest there. Saved trades are corrected for later share splits.
-- Trading costs are one plausible setting: 0.5% of a US trade up to $22, and 0.25 yen a dollar to change currency. There is no tax and no gap between buying and selling prices.
+- Portfolios live in the browser. There are no accounts: move them with a backup file or a link that carries the portfolio.
+- Trading costs are one plausible setting: 0.5% of a US trade up to $22, and 0.25 yen a dollar to change currency, plus 0.05% for the gap between buying and selling prices. The After tax tab estimates Japanese tax for a normal account and for NISA, but doesn't take it from the cash.
 - The companies are the largest of today, chosen with hindsight, so past results look better than a fair guess. Sharpe ratios from five years have a wide margin of error, and the page shows it.
 - Company results are 12-month figures from Yahoo Finance, refreshed about weekly. Figures that are out of date or don't fit together are left blank. EBITDA is Yahoo's own adjusted figure. Yen totals are converted at the latest rate.
 - The savings plan uses monthly averages, which hide some of the worst days. Its start months overlap, and US stocks were a lucky pick with hindsight.

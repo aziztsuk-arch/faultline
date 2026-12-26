@@ -32,4 +32,14 @@ for h, e in o['acc'].items():
             else: c = cost[t['s']] * t['q'] / q[t['s']]; real += t['q'] * t['p'] - t['f'] - c; cost[t['s']] -= c; q[t['s']] -= t['q']; cash += t['q'] * t['p'] - t['f']
         A.append(val()); S.append(bq * px('SPY')[k] * cv('SPY', k) + bi)
     ok(h + ' account, worst month', np.abs(np.array(e['a']) / A - 1).max() + 1, 1); ok(h + ' same money in SPY', np.abs(np.array(e['b']) / S - 1).max() + 1, 1); ok(h + ' dividends', e['book']['div'], div); ok(h + ' gain from sales', e['book']['real'], real); ok(h + ' cash', e['book']['cash'], cash)
+for h, e in o['acc'].items():
+    fy = lambda k: 1 if h == '¥' else FX[k]; q = {}; c = {}; Y = {}; y = lambda k: Y.setdefault(M[k][:4], dict(g=0, us=0, jp=0, b=0))
+    for k in range(len(M)):
+        for s in q: y(k)['jp' if jp(s) else 'us'] += q[s] * dv(s)[k] * (1 if jp(s) else FX[k])
+        for t in [t for t in e['tx'] if t['k'] == k and t['t'] != 'cash']:
+            s = t['s']
+            if t['t'] == 'buy': v = (t['q'] * t['p'] + t['f']) * fy(k); q[s] = q.get(s, 0) + t['q']; c[s] = c.get(s, 0) + v; y(k)['b'] += v
+            else: v = c[s] * t['q'] / q[s]; y(k)['g'] += (t['q'] * t['p'] - t['f']) * fy(k) - v; c[s] -= v; q[s] -= t['q']
+    J = .20315; ok(h + ' tax, normal', e['tax']['normal'], sum(max(0, z['g']) * J + z['jp'] * J + z['us'] * (1 - .9 * (1 - J)) for z in Y.values())); ok(h + ' tax, NISA', e['tax']['nisa'], sum(z['us'] * .1 for z in Y.values()))
+    op = sum(q[s] * px(s).iloc[-1] * (1 if jp(s) else FX.iloc[-1]) - c[s] for s in q); lg = Y.get(M[-1][:4], dict(g=0))['g']; ok(h + ' tax if sold today', e['tax']['sell'], (max(0, lg + op) - max(0, lg)) * J)
 cf = 9 * 1.08 ** np.arange(1, 11); ok('two-stage value', o['val']['v'], (cf / 1.095 ** np.arange(1, 11)).sum() + cf[-1] * 1.025 / .07 / 1.095 ** 10); print('ALL PASS' if not bad else f'{bad} FAILED'); raise SystemExit(int(bad > 0))
