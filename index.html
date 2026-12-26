@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faultline portfolio desk</title>
+<meta name="description" content="Practice trading with real prices. Sharpe, beta, P/E, EV/Sales and a DCF, each explained in plain words.">
+<meta property="og:title" content="Faultline portfolio desk"><meta property="og:description" content="Practice trading with real prices. Sharpe, beta, P/E, EV/Sales and a DCF, each explained in plain words."><meta property="og:image" content="https://aziztsuk-arch.github.io/faultline/preview.png"><meta property="og:url" content="https://aziztsuk-arch.github.io/faultline/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1038'/%3E%3Cpath d='M5 22l7-8 5 5 10-12' fill='none' stroke='%23ffd84a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="author" content="Azizbek Izzatullaev">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+#desk{padding-block:22px 34px}#desk .in{display:grid;gap:18px}#bar{justify-content:space-between}#ports{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:3px}#ports button{flex:none}
+#sum{display:grid;grid-template-columns:auto repeat(4,auto);gap:6px 40px;align-items:end;justify-content:start}#sum p{display:grid}#sum span{font-size:15px}#sum b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}#sum p:first-child b{font-size:clamp(38px,5.4vw,60px);line-height:1;letter-spacing:-.03em}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:stretch}.panel{background:var(--deep);color:var(--on);border-radius:18px;padding:18px}#pic{display:grid;align-content:start;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}#chart{width:100%;height:100%;min-height:290px;cursor:crosshair;touch-action:pan-y}#open{display:grid;gap:16px;align-content:start;max-width:430px;padding:4px 0 18px}#open input,#open select{color:var(--ink)}#open button.go{background:var(--sun);color:var(--ink);border-color:var(--sun)}#o-e:empty{display:none}#o-e{color:#ffb3aa}#pread{min-height:3em}@media(max-width:600px){#pread{min-height:9em}}#chart text{font-size:14px;fill:var(--dim)}
+.cb{position:relative}.cb label{display:block;margin-bottom:4px}.cb ul{position:absolute;z-index:8;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;max-height:330px;overflow-y:auto;background:#fff;border:1px solid var(--ink);border-radius:12px;box-shadow:0 14px 34px #1c103840}.cb li{padding:8px 10px;border-radius:8px;cursor:pointer;display:grid;line-height:1.3}.cb li span{font-size:15px;color:var(--soft)}.cb li[aria-selected=true],.cb li[data-k]:hover{background:var(--tint)}.cb li.no{cursor:default;color:var(--soft)}.opt{font-weight:400;color:var(--soft)}#all,#dep{min-height:36px;padding:2px 12px}#pread .up{color:#5fe3c8}#pread .dn{color:#ff9c92}#view{max-width:100%}#view button{padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}#ticket{background:var(--paper);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--ink);border-radius:11px;overflow:hidden}.seg button{border:0;border-radius:0;padding:6px}.seg button+button{border-left:1px solid var(--ink)}
+@media(max-width:900px){#work{grid-template-columns:minmax(0,1fr)}#sum{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));justify-content:stretch;gap:12px 14px}#sum p:first-child{grid-column:1/-1}}
+</style></head><body>
+<header><a id="logo" href="index.html">Faultline</a><nav aria-label="Pages"><a class="on" href="index.html" aria-current="page">Portfolio desk</a><a href="plan.html">Savings plan</a><a href="market.html">Living market</a><a href="lab.html">The maths</a></nav></header><script>{const a=document.querySelector('header nav .on');a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-16}</script>
+
+<main>
+<section id="desk" class="band"><div class="in">
+<h1 class="sr">Portfolio desk</h1>
+<div class="row" id="bar"><div id="ports" role="group" aria-label="Your portfolios"></div><div class="row"><button id="del">Delete</button><button id="more">Manage</button><div class="seg" id="cur" role="group" aria-label="Currency" style="width:112px"><button data-c="$">$</button><button data-c="¥">¥</button></div></div></div>
+<div id="sum" aria-live="polite"></div>
+<p id="intro">Build a portfolio of US and Japanese shares with practice money. Then see its risk, what a crash would do to it and what the companies are worth. Built by Azizbek Izzatullaev.</p>
+<div id="work">
+<div class="panel" id="pic"><div class="row" style="justify-content:space-between"><h2 class="h" id="ptitle"></h2><div class="seg dark" id="view" role="group" aria-label="What the chart shows"><button data-v="mix">This mix, 5 years</button><button data-v="acc">My account</button><button data-v="one" id="v-one" hidden></button></div></div><form id="open" novalidate hidden><p>This is practice money, so choose any amount. You can add more or take some out later.</p><label for="o-amt"><span id="o-l"></span><input id="o-amt" type="number" min="0" step="any" inputmode="decimal"></label><div class="row dark" id="o-q" role="group" aria-label="Common amounts"></div><label for="o-when">When did you start?<select id="o-when"></select></label><p id="o-e" aria-live="polite"></p><button class="go">Make my deposit</button><button type="button" id="demo">Just show me an example</button></form><svg id="chart" tabindex="0" role="img" aria-label="Value over time. Use the left and right arrow keys to read each month."></svg><p id="pread" aria-live="polite"></p></div>
+<form id="ticket" novalidate>
+<div class="seg" id="side" role="group" aria-label="What to do"><button type="button" data-s="buy">Buy</button><button type="button" data-s="sell">Sell</button><button type="button" data-s="cash">Cash</button></div>
+<div id="l-who" class="cb"><label for="who">What do you want to buy?</label><input id="who" role="combobox" aria-expanded="false" aria-controls="who-l" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul id="who-l" tabindex="-1" role="listbox" aria-label="Companies and funds" hidden></ul></div>
+<label id="l-what" hidden>What<select id="what"></select></label>
+<div id="l-how"><span class="lab">Order by</span><div class="seg" id="unit" role="group" aria-label="Unit"><button type="button" data-u="money">Money</button><button type="button" data-u="shares">Shares</button></div></div>
+<label for="amt"><span id="l-amt"></span><input id="amt" type="number" min="0" step="any" inputmode="decimal"></label>
+<label for="date"><span id="l-when"></span><select id="date"></select></label>
+<label for="why" id="l-why">Why? <span class="opt">(optional)</span><input id="why" maxlength="200" autocomplete="off" placeholder="Your reason, to check later"></label>
+<p id="calc" aria-live="polite"></p>
+<button class="go" id="do"></button>
+<small id="mind"></small>
+</form></div>
+</div></section>
+
+<style>
+#tabs{position:sticky;top:0;z-index:3;background:var(--ink);color:var(--on);padding:0 max(4vw,16px)}#tabs .in{display:flex;gap:4px;overflow-x:auto}#tabs button{flex:none;border:0;border-radius:0;padding:14px 14px 11px;border-bottom:3px solid transparent}#tabs button[aria-selected=true]{border-color:var(--sun);background:none;color:var(--sun)}
+#room{background:var(--paper);min-height:60vh}#room .in>section{display:grid;gap:22px}.head{display:grid;gap:8px}.head p{max-width:68ch}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:15px;color:var(--soft);vertical-align:bottom}td:first-child b{display:block}td small{display:block}th button{border:0;padding:0;min-height:44px;color:inherit;font-weight:500}th[aria-sort] button{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}td button{min-height:40px;padding:4px 14px}
+.m{border-top:1px solid var(--rule)}.m:last-child{border-bottom:1px solid var(--rule)}.m summary{display:grid;grid-template-columns:minmax(0,12rem) 6rem 6rem minmax(0,1fr) 1.2rem;gap:4px 18px;padding:14px 0;cursor:pointer;align-items:baseline;list-style:none}.m summary::-webkit-details-marker{display:none}.m summary::after{content:"+";font-size:22px;line-height:1;text-align:right}.m[open] summary::after{content:"−"}.m summary>b{font-size:17px}.m .v{font-size:21px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.m .w{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}.m div{padding:2px 0 20px;display:grid;gap:8px;max-width:76ch}.m code{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--tint);padding:8px 12px;border-radius:8px;overflow-wrap:anywhere}
+.mh{display:grid;grid-template-columns:minmax(0,12rem) 6rem 6rem minmax(0,1fr) 1.2rem;gap:18px;color:var(--soft);font-size:15px;padding-bottom:8px}.mh span:nth-child(2),.mh span:nth-child(3){text-align:right}
+@media(max-width:760px){.m summary,.mh{grid-template-columns:minmax(0,1fr) 5rem 5rem 1rem;gap:4px 12px}.m summary>span:nth-of-type(3){grid-column:1/5;grid-row:2}.mh span:nth-child(4){display:none}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:34px 56px}.pair>div{display:grid;gap:14px;align-content:start}.rb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:3px 12px;align-items:center}.rb b{grid-row:span 2;font-weight:600}.rb i{height:12px;border-radius:0 4px 4px 0;background:#8f7be0;min-width:2px}.rb i.k{background:var(--hot)}.rb em{font-style:normal;text-align:right;font-size:15px;line-height:1.1;font-variant-numeric:tabular-nums}
+#cor td,#cor th{padding:0;text-align:center;border:2px solid var(--paper);height:40px;min-width:46px;font-size:15px}#cor th:first-child{text-align:left;padding-right:8px}
+.nm{border:0;padding:0;min-height:32px;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:#a99be0;text-underline-offset:4px;white-space:nowrap}.nm:hover{background:none;text-decoration-color:var(--ink)}.wy{white-space:normal;max-width:34ch;font-weight:400}#filt input{max-width:330px}#filt select{width:auto}#intro{max-width:70ch;font-size:19px}#sum .good{color:#065c4a}#sum .bad{color:#9c1c13}@media(max-width:760px){.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;z-index:1;background:var(--paper)}.nm{white-space:normal}#cor th:first-child{z-index:1}header nav,#tabs .in{mask-image:linear-gradient(90deg,#000 90%,#0003)}}@media(max-width:860px){#t-dcf .head{display:contents}#dt{position:sticky;top:48px;z-index:2;background:var(--paper);padding:10px 0;font-size:21px}}.cr{grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.6em;margin-bottom:8px}@media(max-width:760px){#intro{max-width:70ch;font-size:19px}#sum .good{color:#065c4a}#sum .bad{color:#9c1c13}@media(max-width:760px){.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;z-index:1;background:var(--paper)}.nm{white-space:normal}#cor th:first-child{z-index:1}header nav,#tabs .in{mask-image:linear-gradient(90deg,#000 90%,#0003)}}@media(max-width:860px){#t-dcf .head{display:contents}#dt{position:sticky;top:48px;z-index:2;background:var(--paper);padding:10px 0;font-size:21px}}.cr{grid-template-columns:minmax(0,1fr) 5.6em}.cr b{grid-row:auto;grid-column:1/3}}.cr small{display:block;font-weight:400}.rb i.ok{background:var(--ok)}.tick{display:flex;gap:12px;align-items:center;min-height:44px}.tick input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--ink)}.empty{background:var(--tint);border-radius:18px;padding:28px;display:grid;gap:12px;justify-items:start}
+</style>
+<div id="tabs"><div class="in" role="tablist" aria-label="Sections"><button role="tab" id="b-hold" aria-controls="t-hold" data-t="hold">Holdings</button><button role="tab" id="b-risk" aria-controls="t-risk" data-t="risk">Risk and return</button><button role="tab" id="b-crash" aria-controls="t-crash" data-t="crash">Crash test</button><button role="tab" id="b-val" aria-controls="t-val" data-t="val">Valuation</button><button role="tab" id="b-co" aria-controls="t-co" data-t="co">All companies</button><button role="tab" id="b-dcf" aria-controls="t-dcf" data-t="dcf">Price a company</button><button role="tab" id="b-log" aria-controls="t-log" data-t="log">Trades</button></div></div>
+<div id="room" class="band"><div class="in">
+<section id="t-hold" role="tabpanel" aria-labelledby="b-hold"></section>
+<section id="t-risk" role="tabpanel" aria-labelledby="b-risk"></section>
+<section id="t-crash" role="tabpanel" aria-labelledby="b-crash"></section>
+<section id="t-val" role="tabpanel" aria-labelledby="b-val"></section>
+<section id="t-co" role="tabpanel" aria-labelledby="b-co"></section>
+<section id="t-dcf" role="tabpanel" aria-labelledby="b-dcf">
+<style>
+#model{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px 52px}@media(max-width:860px){#model{grid-template-columns:minmax(0,1fr)}}#knobs{display:grid;gap:16px;align-content:start}#knobs label b{float:right;font-variant-numeric:tabular-nums}#knobs input[type=range]{height:36px}#out{display:grid;gap:20px;align-content:start}#split{display:flex;height:46px;border-radius:10px;overflow:hidden}#split i{display:block;background:#8f7be0}#split i+i{background:var(--sun)}.grid td,.grid th{text-align:center;padding:10px 6px}.grid td.up{background:#c9f3e6}.grid td.dn{background:#ffdcd6}.grid td.me{outline:3px solid var(--ink);outline-offset:-3px;font-weight:700}
+</style>
+<div class="head"><h2 id="dt"></h2><p id="ds"></p></div>
+<div id="model"><div id="knobs">
+<div class="cb"><label for="d-co">Company</label><input id="d-co" role="combobox" aria-expanded="false" aria-controls="d-co-l" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul id="d-co-l" tabindex="-1" role="listbox" aria-label="Companies" hidden></ul></div>
+<label for="d-px"><span id="d-pl"></span><input id="d-px" type="number" min="0" step="any" inputmode="decimal"></label>
+<div><span class="lab">Value it on</span><div class="seg" id="d-base" role="group" aria-label="What to value it on"><button type="button" data-b="fcf">Free cash flow</button><button type="button" data-b="eps">Profit</button></div><small id="d-basis"></small></div>
+<label for="d-g"><span>Growth a year, g <b id="v-g"></b></span><input type="range" id="d-g" min="-10" max="40" step="0.5"></label>
+<label for="d-n"><span>For how long <b id="v-n"></b></span><input type="range" id="d-n" min="3" max="20"></label>
+<label for="d-t"><span>Growth after that <b id="v-t"></b></span><input type="range" id="d-t" min="0" max="4" step="0.25"></label>
+<h3 style="margin:8px 0 0">The return you want, r: <span id="v-r"></span></h3>
+<label for="d-f"><span>Risk-free rate <b id="v-f"></b></span><input type="range" id="d-f" min="0" max="8" step="0.05"></label>
+<label for="d-b"><span>Beta <b id="v-b"></b></span><input type="range" id="d-b" min="0.3" max="2.5" step="0.05"></label>
+<label for="d-e"><span>Equity risk premium <b id="v-e"></b></span><input type="range" id="d-e" min="2" max="8" step="0.25"></label>
+<button type="button" id="d-0">Reset these</button>
+</div><div id="out"></div></div>
+</section>
+<section id="t-log" role="tabpanel" aria-labelledby="b-log"></section>
+</div></div>
+<section id="truth" class="band"><div class="in">
+<h2 style="grid-column:1/-1">Where the numbers come from</h2>
+<div><h3>Prices</h3><p id="src-p"></p></div>
+<div><h3>Company results</h3><p id="src-c"></p></div>
+<div><h3>Risk numbers</h3><p id="src-r"></p></div>
+<div><h3>What five years can’t tell you</h3><p>You picked these companies knowing how they turned out, so past results here look better than a fair guess. They’re also today’s biggest companies, and nobody knew that five years ago. Sharpe, beta and alpha all change with the period you measure.</p></div>
+</div></section>
+</main>
+<footer><div class="in">Made by Azizbek Izzatullaev. <a href="https://github.com/aziztsuk-arch/faultline">See the code</a>. For learning, not financial advice.</div></footer>
+
+<style>dialog{border:0;border-radius:20px;padding:0;background:var(--paper);color:var(--ink);width:min(520px,92vw)}dialog::backdrop{background:#1c1038aa}dialog form{padding:24px;display:grid;gap:14px}dialog textarea{width:100%;min-height:120px;font:14px/1.5 ui-monospace,Menlo,monospace}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--on);border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:92vw;box-shadow:0 0 0 2px var(--sun)}#toast{pointer-events:none}#toast button{pointer-events:auto;flex:none;border-color:var(--sun);color:var(--sun)}@media(max-width:760px){#toast{top:12px;bottom:auto}}</style>
+<dialog id="d-new" aria-labelledby="n-h"><form method="dialog"><h2 id="n-h">New portfolio</h2><label for="n-name">Name<input id="n-name" maxlength="40" autocomplete="off"></label><label for="n-cash"><span id="n-l"></span><input id="n-cash" type="number" min="1" step="any" inputmode="decimal"></label><label for="n-from">Start<select id="n-from"></select></label><label for="n-kit">Fill it with<select id="n-kit"></select></label><p id="n-e" class="bad" aria-live="polite"></p><div class="row"><button class="go" id="n-ok" value="ok">Create</button><button value="no" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="d-man" aria-labelledby="m-h"><form method="dialog"><h2 id="m-h">Manage</h2><label for="m-name">Name of this portfolio<input id="m-name" maxlength="40" autocomplete="off"></label><div class="row"><button value="save" class="go">Save name</button><button value="copy">Make a copy</button><button value="del">Delete it</button></div>
+<h3 style="margin:10px 0 0">Backup</h3><p>Portfolios are saved in this browser only. To move them to another phone or computer, copy this text and paste it there.</p><textarea id="m-back" aria-label="Backup text" spellcheck="false"></textarea><p id="m-e" class="bad" aria-live="polite"></p><div class="row"><button type="button" id="m-copy">Copy backup</button><button type="button" id="m-load">Load the text above</button></div>
+<h3 style="margin:10px 0 0">Trading costs</h3><label class="tick"><input type="checkbox" id="m-fee"> Charge realistic costs on new trades</label><p>0.5% of each US trade, at most $22, plus ¥0.25 for each dollar when your money has to change currency. Japanese shares are free to trade. Real brokers differ.</p><div class="row"><button value="no">Close</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="desk-data.js"></script><script src="desk-engine.js"></script><script src="desk.js"></script>
+</body></html>

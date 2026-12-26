@@ -1,0 +1,33 @@
+name: Update stock prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 22 * * 1-5'
+permissions:
+  contents: write
+concurrency: prices
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Portfolio desk
+        id: desk
+        timeout-minutes: 25
+        continue-on-error: true
+        run: python3 -u tools/fetch_desk.py && python3 tools/build_desk.py
+      - name: Living market
+        id: market
+        continue-on-error: true
+        run: python3 tools/fetch_market.py
+      - name: Save what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ "${{ steps.desk.outcome }}" = success ] || git checkout -- data desk-data.js
+          git add data desk-data.js; [ -f market.json ] && git add market.json
+          git diff --cached --quiet || (git commit -m "Update prices" && git push)
+      - name: Say so if something failed
+        if: steps.desk.outcome != 'success' || steps.market.outcome != 'success'
+        run: exit 1

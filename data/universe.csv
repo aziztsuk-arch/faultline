@@ -1,0 +1,222 @@
+symbol,sector,industry,market_value_bn
+AAPL,Information Technology,"Technology Hardware, Storage & Peripherals",5023.4
+GOOGL,Communication Services,Interactive Media & Services,3601.0
+MSFT,Information Technology,Systems Software,3465.7
+NVDA,Information Technology,Semiconductors,3424.8
+AMZN,Consumer Discretionary,Broadline Retail,2964.5
+AVGO,Information Technology,Semiconductors,1901.9
+META,Communication Services,Interactive Media & Services,1884.1
+TSLA,Consumer Discretionary,Automobile Manufacturers,1555.4
+BRK-B,Financials,Multi-Sector Holdings,1251.1
+LLY,Health Care,Pharmaceuticals,1203.0
+WMT,Consumer Staples,Consumer Staples Merchandise Retail,990.4
+MU,Information Technology,Semiconductors,859.8
+V,Financials,Transaction & Payment Processing Services,836.2
+JPM,Financials,Diversified Banks,827.2
+AMD,Information Technology,Semiconductors,789.0
+XOM,Energy,Integrated Oil & Gas,653.3
+JNJ,Health Care,Pharmaceuticals,620.5
+MA,Financials,Transaction & Payment Processing Services,598.4
+CSCO,Information Technology,Communications Equipment,524.5
+ABBV,Health Care,Biotechnology,517.2
+PLTR,Information Technology,Application Software,501.5
+COST,Consumer Staples,Consumer Staples Merchandise Retail,466.2
+PANW,Information Technology,Systems Software,410.2
+CVX,Energy,Integrated Oil & Gas,409.2
+PG,Consumer Staples,Personal Care Products,409.1
+KO,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,404.6
+GE,Industrials,Aerospace & Defense,373.6
+ORCL,Information Technology,Application Software,363.0
+MRK,Health Care,Pharmaceuticals,342.5
+HD,Consumer Discretionary,Home Improvement Retail,331.7
+BAC,Financials,Diversified Banks,328.5
+UNH,Health Care,Managed Health Care,313.9
+INTC,Information Technology,Semiconductors,303.0
+ANET,Information Technology,Communications Equipment,296.3
+PM,Consumer Staples,Tobacco,287.4
+RTX,Industrials,Aerospace & Defense,284.9
+TMO,Health Care,Life Sciences Tools & Services,269.8
+CAT,Industrials,Construction Machinery & Heavy Transportation Equipment,269.4
+NFLX,Communication Services,Movies & Entertainment,269.3
+IBM,Information Technology,IT Consulting & Other Services,268.9
+TXN,Information Technology,Semiconductors,268.5
+CRWD,Information Technology,Systems Software,265.8
+MS,Financials,Investment Banking & Brokerage,264.0
+AMGN,Health Care,Biotechnology,257.7
+WFC,Financials,Diversified Banks,239.7
+DELL,Information Technology,"Technology Hardware, Storage & Peripherals",236.6
+DIS,Communication Services,Movies & Entertainment,236.4
+GS,Financials,Investment Banking & Brokerage,236.4
+AMAT,Information Technology,Semiconductor Materials & Equipment,236.1
+LIN,Materials,Industrial Gases,233.3
+LRCX,Information Technology,Semiconductor Materials & Equipment,224.1
+GEV,Industrials,Heavy Electrical Equipment,215.4
+VZ,Communication Services,Integrated Telecommunication Services,212.6
+AXP,Financials,Consumer Finance,205.8
+GILD,Health Care,Biotechnology,202.7
+MCD,Consumer Discretionary,Restaurants,202.6
+WELL,Real Estate,Health Care REITs,195.3
+APH,Information Technology,Electronic Components,193.7
+PEP,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,193.4
+ABT,Health Care,Health Care Equipment,187.1
+C,Financials,Diversified Banks,185.7
+TMUS,Communication Services,Wireless Telecommunication Services,183.8
+KLAC,Information Technology,Semiconductor Materials & Equipment,180.6
+BLK,Financials,Asset Management & Custody Banks,176.6
+NEE,Utilities,Multi-Utilities,176.1
+QCOM,Information Technology,Semiconductors,176.0
+ADI,Information Technology,Semiconductors,174.1
+DE,Industrials,Agricultural & Farm Machinery,172.9
+UNP,Industrials,Rail Transportation,172.3
+DHR,Health Care,Life Sciences Tools & Services,168.3
+APP,Communication Services,Advertising,167.5
+T,Communication Services,Integrated Telecommunication Services,165.2
+SCHW,Financials,Investment Banking & Brokerage,164.9
+COP,Energy,Oil & Gas Exploration & Production,161.1
+ISRG,Health Care,Health Care Equipment,154.8
+TJX,Consumer Discretionary,Apparel Retail,153.7
+PFE,Health Care,Pharmaceuticals,152.2
+FTNT,Information Technology,Systems Software,148.5
+MRVL,Information Technology,Semiconductors,144.3
+LMT,Industrials,Aerospace & Defense,143.7
+CB,Financials,Property & Casualty Insurance,138.9
+STX,Information Technology,"Technology Hardware, Storage & Peripherals",138.1
+SPGI,Financials,Financial Exchanges & Data,136.3
+WDC,Information Technology,"Technology Hardware, Storage & Peripherals",134.7
+ACN,Information Technology,IT Consulting & Other Services,134.4
+PGR,Financials,Property & Casualty Insurance,133.6
+VRTX,Health Care,Biotechnology,133.2
+ETN,Industrials,Electrical Components & Equipment,130.3
+CRM,Information Technology,Application Software,128.9
+MO,Consumer Staples,Tobacco,128.8
+BA,Industrials,Aerospace & Defense,128.5
+PLD,Real Estate,Industrial REITs,126.4
+UBER,Industrials,Passenger Ground Transportation,125.8
+MCK,Health Care,Health Care Distributors,125.7
+ADP,Industrials,Human Resource & Employment Services,125.6
+LOW,Consumer Discretionary,Home Improvement Retail,123.0
+SBUX,Consumer Discretionary,Restaurants,121.6
+MDT,Health Care,Health Care Equipment,120.7
+PH,Industrials,Industrial Machinery & Supplies & Components,120.5
+BMY,Health Care,Pharmaceuticals,115.5
+CME,Financials,Financial Exchanges & Data,115.1
+BKNG,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",114.1
+NEM,Materials,Gold,114.1
+SYK,Health Care,Health Care Equipment,113.8
+SO,Utilities,Electric Utilities,109.9
+ABNB,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",108.7
+HCA,Health Care,Health Care Facilities,108.7
+REGN,Health Care,Biotechnology,108.5
+EQIX,Real Estate,Data Center REITs,106.2
+MAR,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",104.3
+COF,Financials,Consumer Finance,103.4
+GD,Industrials,Aerospace & Defense,103.0
+CVS,Health Care,Health Care Services,103.0
+VLO,Energy,Oil & Gas Refining & Marketing,101.9
+MRSH,Financials,Insurance Brokers,101.9
+ICE,Financials,Financial Exchanges & Data,101.5
+MRNA,Health Care,Biotechnology,101.3
+DUK,Utilities,Electric Utilities,100.7
+MPC,Energy,Oil & Gas Refining & Marketing,100.7
+PWR,Industrials,Construction & Engineering,100.6
+HWM,Industrials,Aerospace & Defense,99.4
+CEG,Utilities,Electric Utilities,98.7
+PSX,Energy,Oil & Gas Refining & Marketing,98.6
+UPS,Industrials,Air Freight & Logistics,98.0
+CMCSA,Communication Services,Cable & Satellite,97.1
+MMM,Industrials,Industrial Conglomerates,96.4
+WM,Industrials,Environmental & Facilities Services,96.1
+BNY,Financials,Asset Management & Custody Banks,95.6
+WAT,Health Care,Life Sciences Tools & Services,95.5
+AMT,Real Estate,Telecom Tower REITs,94.8
+MSI,Information Technology,Communications Equipment,94.1
+WMB,Energy,Oil & Gas Storage & Transportation,93.6
+BX,Financials,Asset Management & Custody Banks,92.5
+GLW,Information Technology,Electronic Components,92.3
+EMR,Industrials,Electrical Components & Equipment,91.6
+CSX,Industrials,Rail Transportation,91.3
+CTAS,Industrials,Diversified Support Services,91.2
+CVNA,Consumer Discretionary,Automotive Retail,88.9
+MNST,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,87.1
+TT,Industrials,Building Products,87.1
+ECL,Materials,Specialty Chemicals,86.1
+JCI,Industrials,Building Products,85.6
+KKR,Financials,Asset Management & Custody Banks,84.4
+SHW,Materials,Specialty Chemicals,83.8
+ELV,Health Care,Managed Health Care,83.8
+MCO,Financials,Financial Exchanges & Data,83.7
+USB,Financials,Diversified Banks,83.4
+NOW,Information Technology,Systems Software,83.3
+RCL,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",82.8
+NOC,Industrials,Aerospace & Defense,82.7
+ADBE,Information Technology,Application Software,81.8
+SNPS,Information Technology,Application Software,81.6
+MDLZ,Consumer Staples,Packaged Foods & Meats,81.2
+PNC,Financials,Diversified Banks,80.6
+ITW,Industrials,Industrial Machinery & Supplies & Components,79.9
+HLT,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",79.7
+TRV,Financials,Property & Casualty Insurance,79.1
+GM,Consumer Discretionary,Automobile Manufacturers,77.8
+DASH,Consumer Discretionary,Specialized Consumer Services,77.3
+EOG,Energy,Oil & Gas Exploration & Production,76.8
+CDNS,Information Technology,Application Software,76.7
+CL,Consumer Staples,Household Products,76.6
+INTU,Information Technology,Application Software,76.3
+KMI,Energy,Oil & Gas Storage & Transportation,75.9
+RSG,Industrials,Environmental & Facilities Services,75.8
+NSC,Industrials,Rail Transportation,74.7
+HON,Industrials,Industrial Conglomerates,74.3
+AJG,Financials,Insurance Brokers,73.5
+FCX,Materials,Copper,73.4
+FDX,Industrials,Air Freight & Logistics,72.9
+ORLY,Consumer Discretionary,Automotive Retail,72.1
+SPG,Real Estate,Retail REITs,72.1
+TGT,Consumer Staples,Consumer Staples Merchandise Retail,71.8
+VRT,Industrials,Electrical Components & Equipment,71.4
+DDOG,Information Technology,Application Software,71.1
+URI,Industrials,Trading Companies & Distributors,71.0
+TDG,Industrials,Aerospace & Defense,70.9
+MPWR,Information Technology,Semiconductors,70.0
+AON,Financials,Insurance Brokers,69.8
+CI,Health Care,Health Care Services,69.7
+SLB,Energy,Oil & Gas Equipment & Services,69.4
+COR,Health Care,Health Care Distributors,69.3
+HOOD,Financials,Investment Banking & Brokerage,69.1
+AEP,Utilities,Electric Utilities,69.0
+APO,Financials,Asset Management & Custody Banks,68.9
+BSX,Health Care,Health Care Equipment,68.2
+TRGP,Energy,Oil & Gas Storage & Transportation,67.9
+HPE,Information Technology,"Technology Hardware, Storage & Peripherals",67.6
+NXPI,Information Technology,Semiconductors,67.4
+GWW,Industrials,Industrial Machinery & Supplies & Components,67.2
+APD,Materials,Industrial Gases,66.0
+ALL,Financials,Property & Casualty Insurance,65.7
+DLR,Real Estate,Data Center REITs,65.5
+NDAQ,Financials,Financial Exchanges & Data,64.7
+CAH,Health Care,Health Care Distributors,64.6
+LNG,Energy,Oil & Gas Storage & Transportation,64.5
+TEL,Information Technology,Electronic Manufacturing Services,63.4
+CMI,Industrials,Construction Machinery & Heavy Transportation Equipment,62.8
+BE,Industrials,Electrical Components & Equipment,62.8
+NUE,Materials,Steel,62.0
+BBY,Consumer Discretionary,Computer & Electronics Retail,19.5
+7203.T,,,
+8306.T,,,
+6758.T,,,
+6501.T,,,
+7974.T,,,
+6861.T,,,
+8316.T,,,
+8035.T,,,
+6098.T,,,
+8058.T,,,
+9983.T,,,
+9984.T,,,
+8001.T,,,
+8031.T,,,
+9432.T,,,
+9433.T,,,
+4063.T,,,
+7267.T,,,
+4502.T,,,
+7011.T,,,

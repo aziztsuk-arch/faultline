@@ -1,0 +1,7 @@
+// Does the main result survive other choices? Takes about a minute. Gaps are min CVaR minus min variance, in basis points a day; above zero means CVaR did worse.
+const E = require('../engine.js'), { R } = require('./load.js'), run = o => { const g = E.walk(R, { alpha: .95, cap: 1, look: 1260, step: 63, bps: 10, methods: ['mv', 'cvar'], ...o }); let z; while (!(z = g.next()).done); return z.value; }, f = x => (x * 1e4).toFixed(2);
+const show = (n, v, a = .95, block = 21) => { const s = E.bootstrap(v.cvar.p, v.mv.p, a, 5000, block); console.log(n.padEnd(22), f(s.est), ' 95% range', f(s.lo), 'to', f(s.hi), s.lo > 0 ? '' : ' (unclear)'); };
+const b = run({}); for (const k of [5, 10, 21, 42, 63]) show(`blocks of ${k} days`, b, .95, k);
+show('no trading costs', run({ bps: 0 })); for (const a of [.9, .99]) show(`worst ${Math.round(100 - a * 100)}% of days`, run({ alpha: a }), a); for (const c of [.1, .15, .25]) show(`at most ${c * 100}% a stock`, run({ cap: c }));
+const M = require('../money.js'), n = M.r.length, x = new Float64Array(n * 3); M.r.forEach((r, t) => { for (let i = 0; i < 3; i++) x[t * 3 + i] = (1 + r[i] / 1e5) / (1 + r[3] / 1e5) - 1; });
+for (const look of [120, 180]) { const g = E.walk({ T: n, N: 3, x }, { alpha: .9, cap: 1, look, step: 3, bps: 10, methods: ['mv', 'cvar'] }); let z; while (!(z = g.next()).done); const s = E.bootstrap(z.value.cvar.p, z.value.mv.p, .9, 5000, 12); console.log(`stocks, bonds, gold; ${look / 12} years; monthly, worst 10%: ${f(s.est)} (${f(s.lo)} to ${f(s.hi)})`); }

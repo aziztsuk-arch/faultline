@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faultline savings plan</title>
+<meta name="description" content="See how your savings plan would have done from every month since 1973, in yen or dollars.">
+<meta property="og:title" content="Faultline savings plan"><meta property="og:description" content="See how your savings plan would have done from every month since 1973, in yen or dollars."><meta property="og:image" content="https://aziztsuk-arch.github.io/faultline/preview.png"><meta property="og:url" content="https://aziztsuk-arch.github.io/faultline/plan.html"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1038'/%3E%3Cpath d='M5 22l7-8 5 5 10-12' fill='none' stroke='%23ffd84a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="author" content="Azizbek Izzatullaev">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--c0:#2fd6b5;--c1:#8fa8ff;--c2:#ffd84a;--c3:#ff9ec4}.num{font-weight:600;letter-spacing:-.02em;line-height:1.05}.deep{background:var(--deep);color:var(--on)}.sun{background:var(--sun)}.deep small{color:var(--dim)}.deep button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+</style></head><body>
+
+<style>
+#top .in{display:grid;gap:22px}#zoo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 26px}.pet{display:grid;gap:4px;text-align:center;align-content:start}.pet svg{width:100%;height:190px;display:block;overflow:visible}.pet label{font-weight:700}.pet output{font-size:27px;font-weight:600;line-height:1.1}.pet input{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+@media(max-width:700px){#zoo{grid-template-columns:repeat(2,minmax(0,1fr))}.pet svg{height:130px}}
+</style>
+<header><a id="logo" href="index.html">Faultline</a><nav aria-label="Pages"><a href="index.html">Portfolio desk</a><a class="on" aria-current="page" href="plan.html">Savings plan</a><a href="market.html">Living market</a><a href="lab.html">The maths</a></nav></header><script>{const a=document.querySelector('header nav .on');a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-16}</script>
+<section id="top" class="band"><div class="in">
+<div><div class="row" style="justify-content:space-between;align-items:start"><h1 style="max-width:18ch">What would your savings plan have become?</h1><div class="row" id="cur" role="group" aria-label="Currency"><button data-c="¥">¥ Yen</button><button data-c="$">$ Dollars</button></div></div><p style="max-width:66ch;margin-top:10px">Choose a mix, then say how much you’d save. The page tries your plan from every past month since 1973 and shows how each try ended.</p><p id="curline" style="max-width:66ch;margin-top:6px"></p></div>
+<div class="row" id="ready" role="group" aria-label="Ready-made mixes"></div>
+<div id="zoo"></div>
+<p id="mini" aria-live="polite" style="font-size:19px"></p>
+</div></section>
+
+<style>
+#life{padding-top:clamp(20px,3vw,36px)}#life .in{display:grid;gap:18px}#form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 18px;align-items:end}#form label{display:grid;gap:4px;font-weight:700}#form input[type=number]{min-height:48px;border-radius:14px;border:2px solid #7d68c4;background:var(--ink);color:var(--on);padding:6px 12px;width:100%;font-weight:700}#form input[type=range]{height:48px;margin:0;accent-color:var(--sun);width:100%}
+#say{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 34px}#say .num{display:block;font-size:clamp(32px,4vw,50px)}#g{display:block;width:100%;height:clamp(340px,52vh,520px);cursor:crosshair;touch-action:pan-y}#hint{min-height:1.5em;font-size:17px;color:var(--on)}#read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px 48px}#read p{max-width:60ch;margin-top:4px}#read ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;align-content:start}#read li{display:flex;gap:12px;align-items:center}#read i{flex:none;width:34px;height:4px;border-radius:4px}#read i.dot{background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 9px);height:3px}
+</style>
+<section id="life" class="band deep"><div class="in">
+<h2 id="t"></h2>
+<div id="form"><label for="f-start"><span>Start with, <span class="cy"></span></span><input id="f-start" type="number" min="0" step="10000" inputmode="numeric"></label><label for="f-add"><span>Add each month, <span class="cy"></span></span><input id="f-add" type="number" min="0" step="1000" inputmode="numeric"></label><label for="f-goal"><span>My goal, <span class="cy"></span></span><input id="f-goal" type="number" min="0" step="100000" inputmode="numeric"></label><label for="f-years"><span>For <span id="yv"></span></span><input id="f-years" type="range" min="1" max="30"></label><div><button id="nisa" aria-pressed="true" style="width:100%"></button></div></div>
+<div id="say" aria-live="polite"></div>
+<div id="read"><div><h3 id="rt"></h3><p id="rp"></p></div><ul><li><i style="background:#ffd84a"></i><span id="k-goal"></span></li><li><i style="background:#2fd6b5"></i>Made money, but missed the goal</li><li><i style="background:#ff6a5e"></i>Ended with less than you put in</li><li><i style="background:#fff;height:7px"></i>The middle: half did better, half did worse</li><li><i class="dot"></i>What you put in, with no growth</li></ul></div>
+<div class="row" id="find" role="group" aria-label="Show one start"><button data-q="0">Show the worst start</button><button data-q=".5">A middle one</button><button data-q="1">The best start</button></div>
+<p id="hint"></p>
+<canvas id="g" role="img" aria-label="Every past start of this plan"></canvas>
+
+</div></section>
+
+<style>
+#crash .in,#cmp .in{display:grid;gap:22px}#falls{display:grid;gap:16px}.f{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,15em);gap:4px 18px;align-items:center}.f b{display:block}.f i{display:block;height:34px;border-radius:0 17px 17px 0;background:var(--hot);border:3px solid var(--ink);min-width:12px}@media(max-width:760px){.f{grid-template-columns:minmax(0,1fr) auto}.f i{grid-column:1/3;grid-row:2;height:24px}}
+#bars{display:grid;gap:20px}.b{display:grid;gap:6px}.b div{position:relative;height:42px}.b div::before{content:"";position:absolute;left:0;right:0;top:20px;height:2px;background:#7d68c4}.b i{position:absolute;top:8px;height:26px;border-radius:13px;background:var(--k)}.b u{position:absolute;top:2px;width:8px;height:38px;border-radius:4px;background:#fff;margin-left:-4px}.b p{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between}
+#truth .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 48px}#truth h2{grid-column:1/-1}#truth h3{margin:0 0 4px;font-size:19px}footer{background:var(--ink);color:var(--on);padding:26px max(4vw,16px)}
+</style>
+<section id="crash" class="band sun"><div class="in"><div><h2 id="ct"></h2><p style="margin-top:8px;max-width:64ch">If you’d had all your money in this mix when each of these hit, this is how far it fell before coming back, and how long that took.</p></div><div id="falls"></div></div></section>
+<section id="cmp" class="band deep"><div class="in"><div><h2>Is another mix better for you?</h2><p style="margin-top:8px;max-width:64ch">Same money, same years. Each bar runs from a bad start (1 in 10 did worse) to a good one (1 in 10 did better). The white mark is the middle.</p></div><div id="bars"></div><div class="row"><button id="copy">Copy my plan</button><button id="wipe">Start over</button></div></div></section>
+<section id="truth" class="band"><div class="in"><h2>Read this before you trust it</h2>
+<div><h3>The past isn’t a promise</h3><p id="ind"></p></div>
+<div><h3>America was a lucky pick</h3><p>US stocks did better than most countries’ stocks. Nobody knew that in 1973, so the stock results look better than a fair guess about the future.</p></div>
+<div><h3>Currency matters</h3><p id="curwhy"></p></div>
+<div><h3>What’s left out</h3><p id="left"></p></div>
+<div><h3>Prices went up too</h3><p>These amounts aren’t adjusted for inflation. The same money in 20 years will probably buy less than it does today, so ending with a little more than you put in can still be a loss.</p></div>
+<div><h3>Where the numbers come from</h3><p>S&amp;P 500 with dividends (Robert Shiller’s data), 10-year US Treasury yields, gold and the yen rate, through the open <a href="https://github.com/datasets">datasets</a> project. Monthly averages, so the worst days look milder than they were.</p></div>
+</div></section>
+<footer><div class="in">Made by Azizbek Izzatullaev. For learning, not financial advice.</div></footer>
+<script src="money.js"></script><script src="plan-engine.js"></script><script src="plan.js"></script>
+</body></html>
